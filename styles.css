@@ -1,0 +1,1215 @@
+/* AI Study Planner - Styles */
+
+/* ===== CSS Variables (Color Palette) ===== */
+:root {
+  /* Primary Palette */
+  --calm-blue: #6C9FD8;
+  --soft-green: #8FD9A8;
+  --gentle-purple: #B39EDC;
+  --light-gray: #F5F7FA;
+  --white: #FFFFFF;
+
+  /* Accent / Feedback */
+  --success-green: #4CAF50;
+  --warning-orange: #FFB74D;
+
+  /* Typography Colors */
+  --text-title: #212121;
+  --text-body: #424242;
+  --text-caption: #757575;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+
+  /* Border Radius */
+  --radius-card: 12px;
+  --radius-nav: 16px;
+}
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--light-gray);
+  color: var(--text-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ===== Typography ===== */
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+p {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-body);
+}
+
+.caption {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-caption);
+}
+
+/* ===== Screen Base ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border: none;
+  border-radius: var(--radius-card);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--calm-blue);
+  color: var(--white);
+  padding: 16px 32px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary:disabled:active {
+  transform: none;
+}
+
+/* ===== Skip Link ===== */
+.skip-link {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-caption);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.skip-link:hover {
+  color: var(--text-body);
+}
+
+/* ========================================
+   SCREEN 1: WELCOME
+   ======================================== */
+.screen-welcome {
+  background: linear-gradient(180deg, #E8F4FD 0%, var(--light-gray) 100%);
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+}
+
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 320px;
+}
+
+.welcome-illustration {
+  margin-bottom: 32px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.welcome-headline {
+  margin-bottom: var(--spacing-sm);
+  animation: fadeInUp 0.5s ease 0.1s both;
+}
+
+.welcome-subheadline {
+  font-size: 18px;
+  color: var(--text-body);
+  margin-bottom: var(--spacing-md);
+  animation: fadeInUp 0.5s ease 0.2s both;
+}
+
+.welcome-microcopy {
+  font-size: 14px;
+  color: var(--text-caption);
+  margin-bottom: 40px;
+  animation: fadeInUp 0.5s ease 0.3s both;
+}
+
+.screen-welcome .btn-primary {
+  background-color: var(--calm-blue);
+  animation: fadeInUp 0.5s ease 0.4s both;
+}
+
+/* ========================================
+   SCREEN 2: ADD YOUR COURSES
+   ======================================== */
+.screen-courses {
+  background-color: var(--light-gray);
+  padding: 48px var(--spacing-lg) 100px;
+}
+
+.courses-content {
+  max-width: 400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.screen-headline {
+  margin-bottom: var(--spacing-sm);
+}
+
+.screen-subheadline {
+  font-size: 14px;
+  color: var(--text-caption);
+  margin-bottom: 24px;
+}
+
+.courses-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.search-section {
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+  background-color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--text-body);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-caption);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--calm-blue);
+  box-shadow: 0 2px 12px rgba(108, 159, 216, 0.2);
+}
+
+.courses-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  position: relative;
+  animation: slideUpFade 0.3s ease both;
+}
+
+.course-card:nth-child(1) { animation-delay: 0.05s; }
+.course-card:nth-child(2) { animation-delay: 0.1s; }
+.course-card:nth-child(3) { animation-delay: 0.15s; }
+.course-card:nth-child(4) { animation-delay: 0.2s; }
+.course-card:nth-child(5) { animation-delay: 0.25s; }
+.course-card:nth-child(6) { animation-delay: 0.3s; }
+
+.course-card:active {
+  transform: scale(0.98);
+}
+
+.course-card.selected {
+  background-color: #E8F4FD;
+  box-shadow: 0 2px 12px rgba(108, 159, 216, 0.3);
+}
+
+.course-icon {
+  font-size: 28px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.course-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-title);
+  text-align: center;
+}
+
+.course-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--soft-green);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-check::after {
+  content: '✓';
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.course-card.selected .course-check {
+  display: flex;
+}
+
+.btn-add-course {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--soft-green);
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(143, 217, 168, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-add-course:active {
+  transform: scale(0.95);
+}
+
+.btn-next {
+  margin-top: 32px;
+}
+
+/* ========================================
+   SCREEN 3: SET DAILY STUDY TIME
+   ======================================== */
+.screen-time {
+  background-color: var(--light-gray);
+  justify-content: center;
+  align-items: center;
+  padding: 48px var(--spacing-lg);
+}
+
+.time-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+
+.time-content .screen-headline {
+  margin-bottom: var(--spacing-md);
+}
+
+.time-content .screen-subheadline {
+  margin-bottom: 48px;
+}
+
+.slider-container {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.time-slider {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--gentle-purple) 0%, var(--gentle-purple) 28.57%, #E0E0E0 28.57%, #E0E0E0 100%);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.time-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--gentle-purple);
+  box-shadow: 0 2px 8px rgba(179, 158, 220, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.time-slider::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+.time-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--gentle-purple);
+  box-shadow: 0 2px 8px rgba(179, 158, 220, 0.4);
+  cursor: pointer;
+  border: none;
+}
+
+.time-display {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-top: 16px;
+}
+
+.schedule-preview {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.preview-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preview-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.preview-time {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.btn-finish {
+  background-color: var(--gentle-purple);
+}
+
+/* ========================================
+   SCREEN 4: HOME / TODAY
+   ======================================== */
+.screen-home {
+  background-color: var(--light-gray);
+  padding-bottom: 80px;
+}
+
+/* Header */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--spacing-lg) 16px;
+  background-color: var(--white);
+  animation: fadeIn 0.3s ease;
+}
+
+.greeting h1 {
+  font-size: 20px;
+}
+
+.profile-icon {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.profile-icon:active {
+  transform: scale(0.95);
+}
+
+/* Progress Section */
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px var(--spacing-lg);
+  background-color: var(--white);
+  margin-bottom: var(--spacing-lg);
+}
+
+.progress-ring-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 16px;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  opacity: 1;
+}
+
+.progress-ring-progress {
+  transition: stroke-dashoffset 1s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progress-percent {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+.progress-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-caption);
+}
+
+.progress-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-caption);
+}
+
+.meta-time {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--calm-blue);
+}
+
+/* Tasks Section */
+.tasks-section {
+  padding: 0 var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.task-card {
+  background-color: #E8F4FD;
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: slideUpFade 0.3s ease both;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.task-card:nth-child(1) { animation-delay: 0.1s; }
+.task-card:nth-child(2) { animation-delay: 0.2s; }
+.task-card:nth-child(3) { animation-delay: 0.3s; }
+
+.task-card.completed {
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.task-info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.task-icon {
+  font-size: 24px;
+}
+
+.task-details {
+  flex: 1;
+}
+
+.task-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-title);
+  margin-bottom: 4px;
+}
+
+.task-meta {
+  font-size: 14px;
+  color: var(--text-caption);
+}
+
+.task-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.btn-done {
+  flex: 1;
+  padding: 10px 16px;
+  background-color: var(--soft-green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-card);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-done:active {
+  transform: scale(0.98);
+}
+
+.btn-snooze {
+  padding: 10px 16px;
+  background-color: transparent;
+  color: var(--text-caption);
+  border: 2px solid #E0E0E0;
+  border-radius: var(--radius-card);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-snooze:active {
+  transform: scale(0.98);
+}
+
+.btn-snooze:hover {
+  border-color: var(--text-caption);
+}
+
+/* Bottom Nav Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--white);
+  border-radius: var(--radius-nav) var(--radius-nav) 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-caption);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:active {
+  transform: scale(1.1);
+}
+
+.nav-item.active {
+  color: var(--calm-blue);
+}
+
+.nav-item span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+a.nav-item {
+  text-decoration: none;
+}
+
+/* Page Screen (Calendar, Insights, Settings) */
+.screen-page {
+  background-color: var(--light-gray);
+  padding-bottom: 80px;
+  min-height: 100vh;
+}
+
+.page-content {
+  padding: 32px var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px);
+}
+
+.page-placeholder {
+  font-size: 16px;
+  color: var(--text-caption);
+  text-align: center;
+}
+
+/* First-time Tooltip */
+.tooltip {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--text-title);
+  color: var(--white);
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.tooltip.show {
+  display: flex;
+}
+
+.tooltip p {
+  color: var(--white);
+  font-size: 14px;
+  text-align: center;
+}
+
+.tooltip-close {
+  background-color: var(--calm-blue);
+  color: var(--white);
+  border: none;
+  padding: 8px 20px;
+  border-radius: var(--radius-card);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ========================================
+   SNOOZE MODAL
+   ======================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.show {
+  display: flex;
+  opacity: 1;
+}
+
+.modal {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  width: 90%;
+  max-width: 300px;
+  animation: slideUpFade 0.3s ease;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-title);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.snooze-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: 16px;
+}
+
+.snooze-option {
+  padding: 14px;
+  background-color: var(--light-gray);
+  border: none;
+  border-radius: var(--radius-card);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.snooze-option:active {
+  transform: scale(0.98);
+  background-color: #E8F4FD;
+}
+
+.modal-cancel {
+  width: 100%;
+  padding: 14px;
+  background-color: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-caption);
+  cursor: pointer;
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+   ======================================== */
+.toast {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--success-green);
+  color: var(--white);
+  padding: 16px 24px;
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
+  z-index: 300;
+  transition: top 0.3s ease;
+}
+
+.toast.show {
+  top: 24px;
+}
+
+.toast-message {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ========================================
+   CONFETTI
+   ======================================== */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 250;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (min-width: 480px) {
+  .courses-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================================
+   CALENDAR PAGE
+   ======================================== */
+.calendar-container {
+  padding: 16px;
+  padding-bottom: 100px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 16px;
+}
+
+.calendar-nav-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-body);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.calendar-nav-btn:active {
+  transform: scale(0.95);
+  background-color: var(--light-gray);
+}
+
+.calendar-month-year {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-caption);
+  padding: 8px 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  position: relative;
+  padding: 4px;
+}
+
+.calendar-day:active {
+  transform: scale(0.95);
+}
+
+.calendar-day.other-month {
+  background-color: transparent;
+  color: var(--text-caption);
+  opacity: 0.5;
+}
+
+.calendar-day.today {
+  background-color: var(--calm-blue);
+  color: var(--white);
+}
+
+.calendar-day.today .day-number {
+  color: var(--white);
+}
+
+.calendar-day.selected {
+  background-color: #E8F4FD;
+  box-shadow: 0 0 0 2px var(--calm-blue);
+}
+
+.calendar-day.selected.today {
+  background-color: var(--calm-blue);
+}
+
+.day-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-title);
+}
+
+.day-indicators {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+  height: 6px;
+}
+
+.day-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.day-indicator.math { background-color: var(--calm-blue); }
+.day-indicator.physics { background-color: var(--soft-green); }
+.day-indicator.chemistry { background-color: var(--gentle-purple); }
+.day-indicator.biology { background-color: #FF8A80; }
+.day-indicator.history { background-color: var(--warning-orange); }
+.day-indicator.literature { background-color: #80DEEA; }
+.day-indicator.default { background-color: var(--text-caption); }
+
+.calendar-day.today .day-indicator {
+  border: 1px solid var(--white);
+}
+
+/* Calendar Tasks Section */
+.calendar-tasks {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: slideUpFade 0.3s ease;
+}
+
+.calendar-tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.calendar-tasks-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.task-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-caption);
+  background-color: var(--light-gray);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.calendar-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar-task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: var(--light-gray);
+  border-radius: var(--radius-card);
+  transition: transform 0.2s ease;
+  animation: slideUpFade 0.3s ease both;
+}
+
+.calendar-task-item:nth-child(1) { animation-delay: 0.05s; }
+.calendar-task-item:nth-child(2) { animation-delay: 0.1s; }
+.calendar-task-item:nth-child(3) { animation-delay: 0.15s; }
+.calendar-task-item:nth-child(4) { animation-delay: 0.2s; }
+
+.calendar-task-item:active {
+  transform: scale(0.98);
+}
+
+.task-color-bar {
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+}
+
+.task-color-bar.math { background-color: var(--calm-blue); }
+.task-color-bar.physics { background-color: var(--soft-green); }
+.task-color-bar.chemistry { background-color: var(--gentle-purple); }
+.task-color-bar.biology { background-color: #FF8A80; }
+.task-color-bar.history { background-color: var(--warning-orange); }
+.task-color-bar.literature { background-color: #80DEEA; }
+
+.task-item-info {
+  flex: 1;
+}
+
+.task-item-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-title);
+  margin-bottom: 2px;
+}
+
+.task-item-time {
+  font-size: 12px;
+  color: var(--text-caption);
+}
+
+.task-item-status {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.task-item-status.pending {
+  background-color: #FFF3E0;
+  color: #E65100;
+}
+
+.task-item-status.completed {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+.no-tasks-message {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-caption);
+  font-size: 14px;
+}
+
+.no-tasks-message .emoji {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .screen-welcome,
+  .screen-time {
+    padding: 64px 32px;
+  }
+
+  .welcome-content,
+  .time-content {
+    max-width: 400px;
+  }
+
+  .courses-content {
+    max-width: 600px;
+  }
+
+  .courses-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-header {
+    padding: 32px;
+  }
+
+  .tasks-section {
+    padding: 0 32px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .calendar-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  .calendar-day {
+    padding: 8px;
+  }
+
+  .day-number {
+    font-size: 16px;
+  }
+}
